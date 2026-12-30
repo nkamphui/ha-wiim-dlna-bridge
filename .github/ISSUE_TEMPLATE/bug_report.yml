@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a reproducible bridge issue
+title: "[Bug]: "
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Home Assistant version, bridge version, WiiM model and firmware, target media player integration and type.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the WiiM audio output format and whether the target was idle or active.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant sanitized logs and status
+      description: Remove private IPs, entity names, tokens and complete stream URLs before sharing.
+      render: text

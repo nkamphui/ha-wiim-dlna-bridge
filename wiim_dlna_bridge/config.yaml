@@ -1,0 +1,48 @@
+name: WiiM DLNA Bridge
+version: "0.2.0"
+slug: wiim_dlna_bridge
+url: https://github.com/nkamphui/ha-wiim-dlna-bridge
+stage: experimental
+description: Stream WiiM live audio to Home Assistant media players
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: manual
+init: false
+host_network: true
+homeassistant_api: true
+options:
+  name: "WiiM DLNA Bridge"
+  host_ip: ""
+  wiim_ip: ""
+  controller_ip: ""
+  target_entity: ""
+  http_port: 8765
+  input_format: auto
+  output_mode: preserve
+  sample_rate: 44100
+  auto_play_on_uri: false
+  volume_control: false
+  volume_limit: 60
+  startup_protection: true
+  startup_volume: 15
+  startup_min_volume: 5
+  startup_wake_silence: true
+schema:
+  name: str
+  host_ip: str
+  wiim_ip: str
+  controller_ip: str?
+  target_entity: str
+  http_port: int(1024,65535)
+  input_format: list(auto|s16le|s16be|s24le|s24be)
+  output_mode: list(preserve|mp3_192)
+  sample_rate: int
+  auto_play_on_uri: bool
+  volume_control: bool
+  volume_limit: int(1,100)
+  startup_protection: bool
+  startup_volume: int(0,100)
+  startup_min_volume: int(0,100)
+  startup_wake_silence: bool

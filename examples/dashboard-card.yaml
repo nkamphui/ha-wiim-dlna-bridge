@@ -1,0 +1,9 @@
+# Optional Lovelace card. Adjust entity IDs if HA assigns different ones.
+type: entities
+title: WiiM DLNA Bridge
+entities:
+  - entity: sensor.wiim_dlna_bridge_status
+  - entity: binary_sensor.wiim_dlna_bridge_streaming
+  - entity: sensor.wiim_dlna_bridge_audio_format
+  - entity: sensor.wiim_dlna_bridge_startup_status
+  - entity: binary_sensor.wiim_dlna_bridge_error

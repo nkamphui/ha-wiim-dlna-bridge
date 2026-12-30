@@ -1,0 +1,36 @@
+# Optional Home Assistant package. Replace the documentation-only address
+# with the bridge's LAN host IP and HTTP port before using.
+# Only one HTTP request per interval serves all sensors.
+rest:
+  - resource: "http://192.0.2.10:8765/status"
+    scan_interval: 30
+    timeout: 5
+    sensor:
+      - name: "WiiM DLNA Bridge status"
+        unique_id: wiim_dlna_bridge_status
+        value_template: "{{ value_json.state }}"
+        json_attributes:
+          - version
+          - target
+          - clients
+          - output_mode
+          - output_format
+          - output_codec
+          - startup_volume_status
+          - startup_volume_actual
+          - startup_wake_status
+          - decoder_warnings
+      - name: "WiiM DLNA Bridge audio format"
+        unique_id: wiim_dlna_bridge_audio_format
+        value_template: "{{ value_json.output_format or 'idle' }}"
+      - name: "WiiM DLNA Bridge startup status"
+        unique_id: wiim_dlna_bridge_startup_status
+        value_template: "{{ value_json.startup_volume_status }}"
+    binary_sensor:
+      - name: "WiiM DLNA Bridge streaming"
+        unique_id: wiim_dlna_bridge_streaming
+        value_template: "{{ value_json.state == 'PLAYING' and (value_json.clients | int(0)) > 0 }}"
+      - name: "WiiM DLNA Bridge error"
+        unique_id: wiim_dlna_bridge_error
+        device_class: problem
+        value_template: "{{ value_json.error == true or value_json.startup_wake_status == 'failed' }}"
